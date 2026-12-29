@@ -10,6 +10,7 @@ export const DEFAULTS = {
   analysis: { mode: 'depth', depth: 18, movetime: 3000, multipv: 3, reviewDepth: 14, autoReview: false,
     classify: true, perspective: 'white', showLines: true },
   bot: { level: 3, custom: false, elo: 1600, thinkTime: 1000, depth: 12, style: 'balanced', variety: 0, color: 'w' },
+  coach: { detail: 'detailed', level: 2, color: 'w', speak: false, pauseOnMistake: true, evalBar: true },
   board: { size: 560, inputMode: 'both', highlights: true, userArrows: true },
 };
 

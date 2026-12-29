@@ -45,22 +45,21 @@ export async function reviewGame(tree, { depth, movetime, signal, onProgress, bo
   await evalOne();
   for (const n of nodes) { game.move(n.san); await evalOne(); }
 
-  const moves = nodes.map((node, i) => {
-    const pos = positions[i], next = positions[i + 1];
-    const move = node.move, fenBefore = pos.fen;
-    const bestPv = pos.lines[0]?.pv || [], bestUci = bestPv[0];
-    const isBest = node.uci === bestUci;
-    const prev = i ? nodes[i - 1].move : null;
-    const legalCount = new Chess(fenBefore).moves().length;
-    const sacrifice = isSacrifice(fenBefore, move);
-    const cls = classifyMove({ color: move.color, before: pos.score, after: next.score,
-      second: pos.lines[1]?.score || null, isBest, legalCount, sacrifice,
-      recapture: !!(prev?.captured && prev.to === move.to), book: i < bookPlies });
-    const missed = !isBest && bestUci && cls.loss >= 5 ? detectMotifs(fenBefore, bestUci, bestPv) : [];
-    return { ply: i + 1, node, move, fenBefore, cls, bestUci, bestPv, missed,
-      replyPv: next.lines[0]?.pv || [], before: pos.score, after: next.score };
-  });
+  const moves = nodes.map((node, i) => reviewMove(node, positions[i], positions[i + 1], i ? nodes[i - 1].move : null, i + 1, bookPlies));
   return { moves, positions, ...summarize(moves) };
+}
+
+/** Judges one move from the engine's verdict before (pos) and after (next) it. */
+export function reviewMove(node, pos, next, prev, ply, bookPlies = 0) {
+  const move = node.move, fenBefore = pos.fen;
+  const bestPv = pos.lines[0]?.pv || [], bestUci = bestPv[0];
+  const isBest = node.uci === bestUci;
+  const cls = classifyMove({ color: move.color, before: pos.score, after: next.score,
+    second: pos.lines[1]?.score || null, isBest, legalCount: new Chess(fenBefore).moves().length,
+    sacrifice: isSacrifice(fenBefore, move), recapture: !!(prev?.captured && prev.to === move.to), book: ply <= bookPlies });
+  const missed = !isBest && bestUci && cls.loss >= 5 ? detectMotifs(fenBefore, bestUci, bestPv) : [];
+  return { ply, node, move, fenBefore, cls, bestUci, bestPv, missed,
+    replyPv: next.lines[0]?.pv || [], before: pos.score, after: next.score };
 }
 
 export function summarize(moves) {

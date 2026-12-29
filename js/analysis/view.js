@@ -123,7 +123,7 @@ export function mount(root) {
         `${Math.ceil(m.ply / 2)}${m.move.color === 'w' ? '.' : '…'} ${m.node.san} — ${CLASSES[m.cls.kind].label} (${formatScore(m.before)} → ${formatScore(m.after)})`)) : h('p', { class: 'muted' }, 'No large swings.'),
       missed.length ? [h('h4', {}, 'Missed tactics'), missed.map((m) => h('button', { class: 'list-item', onclick: () => jump(m) },
         `Move ${Math.ceil(m.ply / 2)}: ${pvToSan(m.fenBefore, [m.bestUci])[0]} — ${m.missed[0].text}`))] : null,
-      h('button', { class: 'btn', onclick: () => { session.analysisTree = tree; location.hash = '#coach'; } }, 'Study this game with the Coach')));
+      h('button', { class: 'btn', onclick: () => { session.analysisTree = tree; location.hash = '#coach/review'; } }, 'Study this game with the Coach')));
   }
 
   const perspective = () => getSettings().analysis.perspective;

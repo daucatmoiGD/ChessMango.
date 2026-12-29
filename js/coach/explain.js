@@ -35,7 +35,7 @@ function positionalChanges(entry, fenAfter) {
   const a = new Chess(entry.fenBefore), b = new Chess(fenAfter);
   const k0 = kingSafety(a, c), k1 = kingSafety(b, c);
   if (/O-O/.test(entry.move.san)) out.push('Castling secures the king and connects the rooks.');
-  else if (!k1.endgame && k1.shield < k0.shield) out.push('It weakens the pawn cover around your king.');
+  else if (!k1.endgame && k0.castled && k1.shield < k0.shield) out.push('It weakens the pawn cover around your king.');
   if (activity(b, c).undeveloped.length < activity(a, c).undeveloped.length) out.push('It develops a new piece.');
   const c0 = activity(a, c).center, c1 = activity(b, c).center;
   if (c1 - c0 >= 2) out.push('It increases your control of the centre.');
@@ -67,7 +67,8 @@ export function explainMove(entry) {
     const reply = replyPv[0] ? playUci(fenAfter, replyPv[0]) : null;
     if (reply) {
       const replyMotifs = detectMotifs(fenAfter, replyPv[0], replyPv);
-      points.push(`The problem: the opponent can answer ${reply.move.san}. ${replyMotifs.map((m) => m.text).join(' ')}`.trim());
+      points.push(replyMotifs.length ? `The problem: the opponent can answer ${reply.move.san}. ${replyMotifs.map((m) => m.text).join(' ')}`
+        : `The opponent's strongest reply is ${reply.move.san}.`);
       const hung = hangingPieces(fenAfter, color)[0];
       if (hung && reply.move.to === hung.square) points.push(`Your ${NAME[hung.type]} on ${hung.square} is left without enough protection.`);
       if (materialSwing(fenAfter, replyPv) >= 2) points.push('In the engine line you end up losing material.');

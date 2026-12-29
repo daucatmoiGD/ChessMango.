@@ -2,6 +2,8 @@
 
 Free, offline-first chess: Stockfish 19 analysis, bot, coach, openings and puzzles. Static site, no backend, no account.
 
+Coach: play a game with live commentary after every move, or review a finished game.
+
 - Tải engine đầy đủ về máy (tùy chọn): `node scripts/fetch-engine.mjs`
 - Chạy thử trên máy: `node scripts/serve.mjs` rồi mở http://localhost:8788 (cần Node 18+). Không mở trực tiếp bằng file `index.html`.
 - Chạy test: `npm test`

@@ -5,7 +5,7 @@
 - Stockfish 19 (NNUE): full (split into 5 parts), lite multi/single thread, asm.js fallback; capability detection.
 - Analysis: PGN (with variations)/FEN, MultiPV, eval bar, review, classifications, accuracy, critical moments, missed tactics, opening name.
 - Bot: 8 levels (depth or UCI_Elo), custom Elo, colours, undo, resign, restart, styles (only without Elo limit), send to analysis.
-- Coach: move explanations, position report (material, king, activity, pawns, plans), exercises from mistakes.
+- Coach: play against the bot with live commentary, Simple / Detailed explanation modes, retry after mistakes, hints, read-aloud; game review; move explanations, position report (material, king, activity, pawns, plans), exercises from mistakes.
 - Openings: 3,865 named lines, search, explorer, 30 family guides with traps; custom openings; local users' database.
 - Puzzles: 88 engine-verified puzzles + personal exercises, hints, solution, progress.
 - Settings, backup/restore, PWA, offline cache with update prompt, Cloudflare `_headers`.

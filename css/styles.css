@@ -89,3 +89,8 @@ progress{width:100%}
 .modal{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.2rem;width:min(560px,100%);max-height:90vh;overflow:auto}
 .update-bar{position:fixed;bottom:0;left:0;right:0;background:var(--surface2);padding:.7rem;text-align:center;z-index:90}
 @media (max-width:820px){nav{flex-wrap:wrap;overflow:visible}.layout{grid-template-columns:minmax(0,1fr)}.board-col{width:min(100%,var(--board-size));margin:0 auto}main{padding:.6rem}header{gap:.5rem}nav{order:3;flex-basis:100%}#online{margin-left:auto}.settings{grid-template-columns:minmax(0,1fr)}}
+a.tab{text-decoration:none}
+main>.tabs{margin-bottom:.8rem}
+.coach-head{display:flex;align-items:center;gap:.6rem}
+.coach-title{font-weight:700;font-size:1.05rem;margin:.6rem 0 .3rem}
+@media (max-width:820px){.coach-bubble{max-height:38vh;overflow-y:auto}}
