@@ -66,3 +66,24 @@ export function arrowKeys(go) {
   return () => removeEventListener('keydown', fn);
 }
 export const treeGo = (tree, where) => ({ start: () => tree.toStart(), end: () => tree.toEnd(), back: () => tree.back(), forward: () => tree.forward() })[where]();
+
+/** Name strips above and below the board (display only). */
+export function playerPlates(wrap) {
+  const plate = () => {
+    const avatar = h('span', { class: 'avatar', 'aria-hidden': 'true' }), name = h('b'), sub = h('small');
+    return { el: h('div', { class: 'plate' }, avatar, h('span', { class: 'who' }, name, sub)), avatar, name, sub };
+  };
+  const top = plate(), bottom = plate();
+  wrap.parentElement.before(top.el);
+  wrap.parentElement.after(bottom.el);
+  return { set(orientation, you, opponent, opponentLabel, turn) {
+    for (const [p, color, mine] of [[top, orientation === 'w' ? 'b' : 'w', false], [bottom, orientation, true]]) {
+      const isYou = you ? color === you : mine;
+      p.avatar.textContent = '♟\uFE0E';
+      p.avatar.className = `avatar ${color}`;
+      p.name.textContent = isYou ? 'You' : opponent;
+      p.sub.textContent = `${color === 'w' ? 'White' : 'Black'}${isYou ? '' : ` · ${opponentLabel}`}`;
+      p.el.classList.toggle('to-move', turn === color);
+    }
+  } };
+}

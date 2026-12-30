@@ -1,7 +1,7 @@
 // Play against the bot while the coach analyses and comments on every move.
 import { engine } from '../engine/engine.js';
 import { Board, playSound } from '../board/board.js';
-import { evalBar, moveList } from '../board/widgets.js';
+import { evalBar, moveList, playerPlates } from '../board/widgets.js';
 import { GameTree, gameResult, uciToMove } from '../core/gametree.js';
 import { h, clear, fill, toast, field, select, toggle, confirmBox, uid } from '../core/util.js';
 import { engineStatus, reportError } from '../core/engineui.js';
@@ -38,6 +38,8 @@ export function mount(root) {
   root.append(h('div', { class: 'layout' }, h('div', { class: 'board-col' }, h('div', { class: 'board-row' }, bar.el, board.wrap)),
     h('div', { class: 'side' }, modeSwitch, bubble, actions, moves.el, status.el, report, setup)));
 
+  const plates = playerPlates(board.wrap);
+
   const analyseParams = () => ({ multipv: 2, depth: getSettings().analysis.reviewDepth, movetime: 5000 });
   const analyse = (node) => evaluatePosition(g.tree.chessAt(node), analyseParams());
   const yourTurn = () => g.tree.current.fen.split(' ')[1] === g.color;
@@ -72,6 +74,8 @@ export function mount(root) {
     const entry = node && g.entries.get(node);
     board.set(node ? node.fen : new GameTree().root.fen, { lastMove: node?.move, marks: entry ? { [node.move.to]: entry.cls.kind } : {},
       arrows: [] });
+    plates.set(board.orientation, g?.color, 'Coach Mango', LEVELS[g ? g.level : cfg().level].name,
+      g && !g.result ? g.tree.current.fen.split(' ')[1] : null);
     bar.el.hidden = !cfg().evalBar;
     bar.set(entry ? entry.after : g?.score || null, board.orientation === 'b');
     if (g) moves.render();
