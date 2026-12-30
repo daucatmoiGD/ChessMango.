@@ -1,3 +1,4 @@
+import { showVisits } from './core/visits.js';
 import { applyAppearance, getSettings } from './settings/settings.js';
 import { offline } from './core/offline.js';
 import { h, clear, toast, fill } from './core/util.js';
@@ -52,6 +53,7 @@ async function route() {
 }
 addEventListener('hashchange', route);
 
+showVisits(document.getElementById('visits'));
 const online = document.getElementById('online');
 const showOnline = () => { online.textContent = navigator.onLine ? 'Online' : 'Offline'; online.classList.toggle('off', !navigator.onLine); };
 addEventListener('online', showOnline); addEventListener('offline', showOnline);

@@ -36,3 +36,8 @@ Nothing.
 - Test on real iOS/Android and Firefox/Safari.
 - More puzzles (especially Deflection), more opening guides.
 - Vietnamese UI option; calibrate bot levels.
+
+## v1.2
+- Fixed: a move matching a shallow engine first choice was never penalised (could show "Great" for a blunder). It is now re-checked.
+- Coach analyses at depth 16 or more, independent of the Analysis speed presets.
+- Coach comments rewritten in a conversational voice (English), with expressions.

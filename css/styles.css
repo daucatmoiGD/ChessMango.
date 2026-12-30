@@ -43,6 +43,7 @@ nav a.active::before{content:"";position:absolute;left:-.8rem;top:.55rem;bottom:
 .icon-svg{width:1.35rem;height:1.35rem;flex:none}
 #online{display:flex;align-items:center;gap:.45rem;color:var(--muted);padding:0 .8rem;font-weight:700}
 #online::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--green)}
+#visits{color:var(--muted);padding:0 .8rem;font-weight:700}
 #online.off{color:var(--mango)}#online.off::before{background:var(--mango)}
 
 .page{margin-left:var(--rail);min-height:100vh}
@@ -60,6 +61,20 @@ body[data-route=bot] .board-col,body[data-route=coach] .board-col{width:min(var(
 .side{display:flex;flex-direction:column;gap:.85rem;min-width:0}
 .board-row{display:flex;gap:.55rem}
 .board-wrap{flex:1;position:relative;min-width:0}
+
+/* ---------- Playing (bot and coach): big board, slim side panel ---------- */
+.opening-name{font-weight:900;font-size:.95rem;padding:.35rem .7rem;border-radius:.7rem;background:var(--surface2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (min-width:1000px){
+  body[data-route=bot] .page-head,body[data-route=coach] .page-head{display:none}
+  body[data-route=bot] main,body[data-route=coach] main{max-width:1500px;padding:.7rem 1rem 1.5rem}
+  body[data-route=bot] .layout,body[data-route=coach] .layout{grid-template-columns:auto minmax(250px,320px);justify-content:center;gap:1rem}
+  body[data-route=bot] .side,body[data-route=coach] .side{font-size:.9rem;gap:.6rem}
+  body[data-route=bot] .side .card,body[data-route=coach] .side .card{padding:.75rem}
+  body[data-route=coach] .side .btn{font-size:.85rem;padding-inline:.6rem}
+  /* The board-size setting still scales the board; the window limits it. 320+88+80 keeps room for the side panel. */
+  body[data-route=bot] .board-col{width:max(320px,min(calc(var(--board-size) * 1.5),calc(100vh - 225px),calc(100vw - var(--rail) - 320px)))}
+  body[data-route=coach] .board-col{width:max(320px,min(calc(var(--board-size) * 1.5),calc(100vh - 195px),calc(100vw - var(--rail) - 320px)))}
+}
 
 /* ---------- Player plates ---------- */
 .plate{display:flex;align-items:center;gap:.65rem;padding:.35rem .5rem;margin:.3rem 0;border-radius:.8rem;border:2px solid transparent}
@@ -173,10 +188,12 @@ details[open]>summary{margin-bottom:.7rem}details[open]>summary::after{content:"
 .coach-bubble{border:2px solid var(--green-soft)}
 .coach-head{display:flex;align-items:center;gap:.7rem;padding-bottom:.7rem;margin-bottom:.8rem;border-bottom:1px solid var(--line);font-size:1.1rem}
 .coach-head img{border-radius:50%;width:3rem;height:3rem}
-.coach-bubble>p:not(.advice),.coach-bubble>ul{background:var(--surface2)}
-.coach-bubble>p:not(.advice){border-radius:.3rem 1rem 1rem 1rem;padding:.65rem .85rem;margin:.6rem 0 0}
-.coach-bubble>p.coach-title+ul{border-radius:0 0 1rem 1rem;margin:0;padding:.2rem .85rem .7rem 2rem}
-.coach-bubble>p.coach-title:has(+ul){border-radius:.3rem 1rem 0 0}
+.coach-face{margin-left:auto;font-size:2rem;line-height:1}
+.coach-bubble>p.coach-title,.coach-talk{background:var(--surface2)}
+.coach-bubble>p.coach-title{border-radius:.3rem 1rem 0 0;padding:.65rem .85rem .2rem;margin:.6rem 0 0}
+.coach-talk{border-radius:0 0 1rem 1rem;padding:.2rem .85rem .65rem}
+.coach-head+.coach-talk{border-radius:.3rem 1rem 1rem 1rem;padding-top:.65rem}
+.coach-talk p{margin:.35rem 0}
 .coach-title{font-weight:900;font-size:1.05rem}
 .advice{border-left:4px solid var(--mango);background:var(--surface2);border-radius:0 .7rem .7rem 0;padding:.6rem .8rem}
 

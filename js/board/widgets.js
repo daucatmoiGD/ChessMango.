@@ -1,3 +1,4 @@
+import { loadOpenings, identify } from '../openings/db.js';
 // Evaluation bar, move list and navigation shared by views.
 import { h } from '../core/util.js';
 import { winPercent, formatScore } from '../analysis/classify.js';
@@ -86,4 +87,20 @@ export function playerPlates(wrap) {
       p.el.classList.toggle('to-move', turn === color);
     }
   } };
+}
+
+/** Name of the opening on the board, from the built-in database. Call after playerPlates so it sits on top. */
+export function openingName(wrap) {
+  const el = h('div', { class: 'opening-name', 'aria-live': 'polite' });
+  wrap.closest('.board-col').prepend(el);
+  let db = null, shown = null, failed = false;
+  const draw = () => {
+    if (!db) { el.textContent = failed ? '📖 Opening names are unavailable.' : '📖 …'; return; }
+    const fens = shown ? shown.tree.path(shown.node).map((n) => n.fen) : [];
+    const found = identify(db, fens);
+    el.textContent = `📖 ${found ? `${found.eco} · ${found.name}` : fens.length ? 'Not in the opening book' : 'Starting position'}`;
+    el.title = found?.name || '';
+  };
+  loadOpenings().then((x) => { db = x; draw(); }).catch(() => { failed = true; draw(); });
+  return { set(tree, node) { shown = tree ? { tree, node: node || tree.current } : null; draw(); } };
 }
