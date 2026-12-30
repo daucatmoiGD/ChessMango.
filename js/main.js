@@ -1,3 +1,4 @@
+import { initEnginePanel } from './core/enginepanel.js';
 import { showVisits } from './core/visits.js';
 import { applyAppearance, getSettings } from './settings/settings.js';
 import { offline } from './core/offline.js';
@@ -54,6 +55,7 @@ async function route() {
 addEventListener('hashchange', route);
 
 showVisits(document.getElementById('visits'));
+initEnginePanel(document.getElementById('engine-host'));
 const online = document.getElementById('online');
 const showOnline = () => { online.textContent = navigator.onLine ? 'Online' : 'Offline'; online.classList.toggle('off', !navigator.onLine); };
 addEventListener('online', showOnline); addEventListener('offline', showOnline);

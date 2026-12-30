@@ -92,7 +92,7 @@ body[data-route=bot] .board-col,body[data-route=coach] .board-col{width:min(var(
 .sq.dark{background:var(--dark)}
 .sq.last::before,.sq.selected::before{content:"";position:absolute;inset:0;background:#f6d32d70}
 .sq.selected::before{background:#57ab5d99}
-.sq.check{background:radial-gradient(circle,#f33 0,#f337 45%,transparent 75%),var(--dark)}
+.sq.in-check{background:radial-gradient(circle,#f33 0,#f337 45%,transparent 75%),var(--dark)}
 .sq.mark-blunder::before{background:#dc262688}.sq.mark-mistake::before{background:#ea580c88}.sq.mark-inaccuracy::before{background:#eab30888}
 .sq.mark-brilliant::before{background:#06b6d488}.sq.mark-great::before{background:#3b82f688}.sq.mark-hint::before{content:"";position:absolute;inset:0;background:#22c55e99}
 .sq.target::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:#10301866;z-index:2}
@@ -237,6 +237,14 @@ progress::-webkit-progress-bar{background:var(--surface3)}progress::-webkit-prog
 .modal h3{margin-top:0;font-weight:900}
 .update-bar{position:fixed;bottom:var(--tabbar);left:var(--rail);right:0;background:var(--surface);border-top:3px solid var(--green);padding:.7rem;text-align:center;z-index:90;font-weight:700}
 
+/* ---------- Engine picker ---------- */
+.engine-panel{display:flex;flex-direction:column;gap:.45rem;padding:.7rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface2)}
+.shell .engine-panel .row{gap:.35rem}.engine-panel .row>.btn{flex:1}
+.engine-panel>.btn{white-space:normal}
+.engine-progress{display:flex;align-items:center;gap:.5rem}.engine-progress progress{flex:1;width:100%;min-width:0;accent-color:var(--green)}
+.engine-toggle{display:none}
+.modal .engine-panel{border:0;background:none;padding:0}
+
 /* ---------- Tablet: compact rail, stacked page ---------- */
 @media (max-width:1099px){
   :root{--rail:88px}
@@ -245,6 +253,7 @@ progress::-webkit-progress-bar{background:var(--surface3)}progress::-webkit-prog
   nav a{flex-direction:column;gap:.2rem;padding:.55rem .1rem;font-size:.7rem;text-align:center}
   nav a.active::before{left:-.4rem}
   #online{justify-content:center;padding:0;font-size:.7rem}
+  .shell .engine-panel{display:none}.engine-toggle{display:inline-flex;justify-content:center;width:100%;padding-inline:.3rem;font-size:.75rem}
 }
 @media (max-width:999px){
   .layout{grid-template-columns:minmax(0,1fr)}
@@ -256,6 +265,7 @@ progress::-webkit-progress-bar{background:var(--surface3)}progress::-webkit-prog
   :root{--rail:0px;--tabbar:calc(4.1rem + env(safe-area-inset-bottom))}
   .shell{position:static;width:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:.6rem .8rem;border-right:0;border-bottom:1px solid var(--line);overflow:visible}
   .wordmark{display:inline;font-size:1.2rem}
+  .engine-toggle{width:auto}
   nav{position:fixed;inset:auto 0 0 0;flex-direction:row;gap:0;justify-content:space-around;background:var(--side);border-top:1px solid var(--line);padding:.3rem .2rem calc(.3rem + env(safe-area-inset-bottom));z-index:45}
   nav a{flex:1;min-width:0;font-size:.66rem;border-radius:.7rem}
   nav a span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
