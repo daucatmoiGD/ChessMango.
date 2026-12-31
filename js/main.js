@@ -3,7 +3,7 @@ import { showVisits } from './core/visits.js';
 import { applyAppearance, getSettings } from './settings/settings.js';
 import { offline } from './core/offline.js';
 import { h, clear, toast, fill } from './core/util.js';
-import { icon } from './core/icons.js';
+import { icon, decorateButtons } from './core/icons.js';
 
 const ROUTES = {
   analysis: ['Analysis', () => import('./analysis/view.js')],
@@ -25,6 +25,7 @@ const HEADINGS = {
 };
 
 applyAppearance();
+decorateButtons();
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyAppearance);
 const main = document.getElementById('app');
 const nav = document.getElementById('nav');

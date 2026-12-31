@@ -3,7 +3,7 @@ const KEY = 'chessmango.settings.v1';
 const cores = globalThis.navigator?.hardwareConcurrency || 1;
 
 export const DEFAULTS = {
-  appearance: { theme: 'dark', boardTheme: 'graphite', pieceSet: 'cburnett', coordinates: true, legalDots: true,
+  appearance: { theme: 'dark', boardTheme: 'wood', pieceSet: 'cburnett', coordinates: true, legalDots: true,
     lastMove: true, animations: true, sound: true, uiScale: 100 },
   engine: { build: 'auto', threads: Math.max(1, Math.min(4, cores - 1)), hash: 64, evalBar: true, showNps: true,
     arrows: true, autoAnalyze: true, stopWhenHidden: true },

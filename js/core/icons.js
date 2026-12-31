@@ -12,3 +12,27 @@ export function icon(name) {
   t.innerHTML = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PATHS[name] || ''}</svg>`;
   return t.content.firstChild;
 }
+
+// Presentation only: tags each button with its kind of action so CSS can give it a colour and an icon.
+const KINDS = [
+  ['danger', 'trash', /^(delete|clear|full reset)/i], ['danger', 'flag', /^resign/i], ['danger', 'stop', /^stop/i],
+  ['help', 'bulb', /^(hint|show solution)/i], ['help', 'eye', /^(position report|analy[sz]e|check validity|test engine)/i],
+  ['back', 'undo', /^(undo|reset|try again|retry|leave|back)/i],
+  ['go', 'play', /^(start|next|play)/i], ['go', 'star', /^(review|open full)/i], ['go', 'check', /^(save|approve|sign in)/i],
+  ['file', 'down', /^(export|download|preload)/i], ['file', 'up', /^(import|publish)/i], ['file', 'share', /^(share|add to|copy)/i],
+  ['fresh', 'plus', /^(new|add|make main|install|flip)/i],
+];
+const SEGMENT = '[aria-label=Config], [aria-label="Explanation mode"], .engine-panel .row';
+function tag(btn) {
+  if (btn.closest(SEGMENT) || btn.hasAttribute('aria-pressed')) return;
+  const text = btn.textContent.trim(), label = text.replace(/^[^\p{L}]+/u, '');
+  const hit = KINDS.find((k) => k[2].test(label));
+  const act = hit?.[0] || '', ico = hit && label === text ? hit[1] : '';
+  if ((btn.dataset.act || '') !== act) btn.dataset.act = act;
+  if ((btn.dataset.ico || '') !== ico) btn.dataset.ico = ico;
+}
+export function decorateButtons(root = document.body) {
+  const run = () => root.querySelectorAll('.btn').forEach(tag);
+  new MutationObserver(run).observe(root, { childList: true, subtree: true, characterData: true });
+  run();
+}
